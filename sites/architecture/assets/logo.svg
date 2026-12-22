@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1f3a5f;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2ecc71;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <!-- Fond arrondi -->
+  <rect x="10" y="10" width="180" height="180" rx="30" fill="url(#grad)"/>
+  <!-- Stylisation d'un bâtiment / immeuble -->
+  <path d="M 40 140 L 40 60 L 100 30 L 160 60 L 160 140 Z" fill="#ffffff" opacity="0.95"/>
+  <!-- Fenêtres -->
+  <rect x="55" y="75" width="14" height="20" rx="2" fill="#1f3a5f" opacity="0.9"/>
+  <rect x="75" y="75" width="14" height="20" rx="2" fill="#1f3a5f" opacity="0.9"/>
+  <rect x="95" y="75" width="14" height="20" rx="2" fill="#1f3a5f" opacity="0.9"/>
+  <rect x="115" y="75" width="14" height="20" rx="2" fill="#1f3a5f" opacity="0.9"/>
+  <rect x="55" y="100" width="14" height="20" rx="2" fill="#1f3a5f" opacity="0.9"/>
+  <rect x="75" y="100" width="14" height="20" rx="2" fill="#1f3a5f" opacity="0.9"/>
+  <rect x="95" y="100" width="14" height="20" rx="2" fill="#1f3a5f" opacity="0.9"/>
+  <rect x="115" y="100" width="14" height="20" rx="2" fill="#1f3a5f" opacity="0.9"/>
+  <rect x="55" y="125" width="14" height="20" rx="2" fill="#1f3a5f" opacity="0.9"/>
+  <rect x="75" y="125" width="14" height="20" rx="2" fill="#1f3a5f" opacity="0.9"/>
+  <rect x="95" y="125" width="14" height="20" rx="2" fill="#1f3a5f" opacity="0.9"/>
+  <rect x="115" y="125" width="14" height="20" rx="2" fill="#1f3a5f" opacity="0.9"/>
+  <!-- Texte AV -->
+  <text x="100" y="175" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#ffffff" text-anchor="middle">AV</text>
+</svg>

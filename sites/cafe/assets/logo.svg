@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+  <defs>
+    <radialGradient id="g" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#8d4f2a;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#5d3a1a;stop-opacity:1"/>
+    </radialGradient>
+  </defs>
+  <circle cx="100" cy="100" r="90" fill="url(#g)"/>
+  <!-- Tasse de café -->
+  <path d="M 55 110 L 55 150 L 70 165 L 130 165 L 145 150 L 145 110 Z" fill="#d4a373"/>
+  <ellipse cx="100" cy="110" rx="45" ry="18" fill="#7a4a28"/>
+  <ellipse cx="100" cy="108" rx="42" ry="14" fill="#3e2723"/>
+  <!-- Vapeur -->
+  <path d="M 85 108 Q 85 80 100 70 Q 115 80 115 108" fill="none" stroke="#e8e2d6" stroke-width="5" stroke-linecap="round" opacity="0.7"/>
+  <path d="M 95 106 Q 95 75 110 65 Q 125 75 125 106" fill="none" stroke="#e8e2d6" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+  <text x="100" y="185" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#f5e6d3" text-anchor="middle">CA</text>
+</svg>

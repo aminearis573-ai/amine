@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .marker { fill: #16a34a; stroke: #15803d; stroke-width: 2; }
+    .marker-label { font-family: 'Segoe UI', sans-serif; font-size: 12px; fill: #145a32; font-weight: bold; }
+    .location-circle { fill: none; stroke: #84cc16; stroke-width: 3; r: 8; }
+  </style>
+  <rect width="400" height="300" fill="#f0fdf4"/>
+  <!-- Zone verte -->
+  <path d="M 50 250 C 150 200 250 200 350 250 L 350 280 L 50 280 Z" fill="#d1e7dd"/>
+  <path d="M 50 250 C 150 230 250 230 350 250" stroke="#16a34a" stroke-width="2" fill="none"/>
+  <!-- indicateur localisation 1 -->
+  <circle cx="150" cy="250" class="location-circle"/>
+  <text x="150" y="242" class="marker-label" text-anchor="middle">Jardin</text>
+  <!-- indicateur localisation 2 -->
+  <circle cx="300" cy="200" class="location-circle"/>
+  <text x="300" y="192" class="marker-label" text-anchor="middle">Serre</text>
+  <!-- icône plante -->
+  <g transform="translate(200, 140) scale(0.5)">
+    <polygon points="0,-20 -10,-5 10,-5" fill="#16a34a"/>
+    <circle cx="0" cy="-35" r="6" fill="#84cc16"/>
+    <line x1="-8" y1="-20" x1="8" y1="-20" stroke="#16a34a" stroke-width="2"/>
+  </g>
+  <text x="200" y="285" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="14px" fill="#145a32">GreenVista</text>
+</svg>

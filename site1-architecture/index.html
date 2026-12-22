@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AmineVision — Agence d'architecture & design d'intérieur</title>
+  <meta name="description" content="AmineVision est votre agence d'architecture et de design d'intérieur. Conception sur mesure, rénovation, maîtrise d'œuvre et conseil en faisabilité. Projets locaux, réalisations livrées.">
+  <meta name="keywords" content="architecture, agence d'architecture, design d'intérieur, rénovation, AmineVision, maître d'œuvre, maison, villa">
+  <meta name="author" content="AmineVision">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="http://localhost:3000/">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="preload" as="image" href="assets/logo.svg">
+  <link rel="stylesheet" href="styles.css">
+  <!-- Open Graph -->
+  <meta property="og:title" content="AmineVision — Agence d'architecture">
+  <meta property="og:description" content="Conception architecturale sur mesure, rénovation et design d'intérieur.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="http://localhost:3000/">
+  <meta property="og:image" content="assets/forma-09.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+
+  <!-- Skip link accessibilité -->
+  <a class="skip-link" href="#contenu">Aller au contenu principal</a>
+
+  <header class="site-header" id="header">
+    <div class="header-wrap">
+      <a href="#" class="brand" aria-label="AmineVision — accueil">
+        <img src="assets/logo.svg" alt="Logo AmineVision" class="logo" width="40" height="40">
+        <span class="brand-name">Amine<span>Vision</span></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navigation principale">
+        <ul>
+          <li><a href="#accueil" data-route="accueil">Accueil</a></li>
+          <li><a href="#projets" data-route="projets">Projets</a></li>
+          <li><a href="#services" data-route="services">Services</a></li>
+          <li><a href="#vision" data-route="vision">Vision</a></li>
+          <li><a href="#carte" data-route="carte">Carte</a></li>
+          <li><a href="#contact" data-route="contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn btn-outline" id="authHeaderButton" data-open-auth="signin">Se connecter</button>
+        <button class="btn" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="dotsMenu">☰</button>
+      </div>
+
+      <div class="menu-wrap hidden" id="dotsMenu" role="menu">
+        <ul>
+          <li><a href="#accueil" data-route="accueil">Accueil</a></li>
+          <li><a href="#projets" data-route="projets">Projets</a></li>
+          <li><a href="#services" data-route="services">Services</a></li>
+          <li><a href="#vision" data-route="vision">Vision</a></li>
+          <li><a href="#carte" data-route="carte">Carte</a></li>
+          <li><a href="#contact" data-route="contact">Contact</a></li>
+          <li role="separator" aria-orientation="horizontal"></li>
+          <li><a href="#dashboard" data-route="dashboard" id="menuDashboard">Tableau de bord</a></li>
+          <li><button data-auth-mode="signin" id="menuSignin">Se connecter</button></li>
+          <li><button data-auth-mode="signup" id="menuSignup">Créer un compte</button></li>
+          <li><button id="logoutButton" class="hidden">Déconnexion</button></li>
+          <li><button id="changePasswordButton" class="hidden">Changer le mot de passe</button></li>
+          <li><span id="userPill" class="hidden"></span></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu">
+
+    <!-- Accueil -->
+    <section id="view-accueil" class="page-view active">
+      <div class="hero">
+        <div class="hero-content">
+          <h1>Architecture qui <span>marque</span> le paysage.</h1>
+          <p class="lead">AmineVision conçoit des lieux où il fait bon vivre : maisons, villas, appartements et espaces professionnels. De l’esquisse à la livraison, chaque détail est pensé pour vous.</p>
+          <div class="hero-cta">
+            <a href="#projets" data-route="projets" class="btn btn-primary btn-large">Voir nos projets</a>
+            <a href="#contact" data-route="contact" class="btn btn-outline btn-large">Nous contacter</a>
+          </div>
+        </div>
+        <div class="hero-image">
+          <img src="assets/forma-09.jpg" alt="Villa contemporaine lumineuse" loading="eager">
+        </div>
+      </div>
+
+      <section class="stats" aria-label="Chiffres clés">
+        <div class="stat-row">
+          <div class="stat"><span class="stat-number">10+</span><span class="stat-label">Projets livrés</span></div>
+          <div class="stat"><span class="stat-number">8+</span><span class="stat-label">Années d’expérience</span></div>
+          <div class="stat"><span class="stat-number">5</span><span class="stat-label">Villes couvertes</span></div>
+        </div>
+      </section>
+
+      <section class="intro" aria-label="Présentation">
+        <h2>Notre approche</h2>
+        <p>Chaque projet commence par une écoute. Votre terrain, votre budget, votre manière de vivre guident la conception. Nous allions lumière, matières et volumes pour créer une architecture durable et intemporelle.</p>
+      </section>
+    </section>
+
+    <!-- Projets -->
+    <section id="view-projets" class="page-view">
+      <div class="section-head">
+        <h2>Nos projets</h2>
+        <p>Réalisations et études conceptuelles dans le Nord de l’Afrique.</p>
+      </div>
+      <div id="featuredProjects" class="featured"></div>
+      <div id="portfolioGrid" class="portfolio-grid"></div>
+    </section>
+
+    <!-- Services -->
+    <section id="view-services" class="page-view">
+      <div class="section-head">
+        <h2>Nos services</h2>
+        <p>Du conseil à la maîtrise d’œuvre, nous vous accompagnons à chaque étape.</p>
+      </div>
+      <div id="serviceListContent" class="service-list"></div>
+    </section>
+
+    <!-- Vision / Transformations -->
+    <section id="view-vision" class="page-view">
+      <div class="section-head">
+        <h2>Avant / Après</h2>
+        <p>Études de transformation et d’intention.</p>
+      </div>
+      <div id="visionGrid" class="vision-grid"></div>
+    </section>
+
+    <!-- Carte -->
+    <section id="view-carte" class="page-view">
+      <div class="section-head">
+        <h2>Où nous intervenons</h2>
+        <p>Nos projets sont situés à travers le Maroc et l’Algérie.</p>
+      </div>
+      <div class="map-wrap">
+        <img src="assets/map.svg" alt="Carte des projets AmineVision" class="map-img" loading="lazy">
+        <div class="map-legend" id="mapLegend"></div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="view-contact" class="page-view">
+      <div class="section-head">
+        <h2>Contactez-nous</h2>
+        <p>Vous avez un projet ? Parlons-en.</p>
+      </div>
+      <div class="contact-wrap">
+        <form id="contactMessageForm" class="contact-form" novalidate>
+          <div class="form-group">
+            <label for="contactName">Nom complet <span class="req">*</span></label>
+            <input type="text" id="contactName" name="name" required minlength="2">
+          </div>
+          <div class="form-group">
+            <label for="contactEmail">E-mail <span class="req">*</span></label>
+            <input type="email" id="contactEmail" name="email" required>
+          </div>
+          <div class="form-group">
+            <label for="contactMessage">Message <span class="req">*</span></label>
+            <textarea id="contactMessage" name="message" required minlength="5" rows="5"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-large">Envoyer le message</button>
+        </form>
+        <div id="contactFeedback" class="form-feedback hidden"></div>
+        <div class="contact-info">
+          <p><strong>AmineVision</strong> — Agence d’architecture</p>
+          <p>E-mail : contact@aminevision.com</p>
+          <p>Téléphone : +212 6 00 00 00 00</p>
+          <p>Local : http://localhost:3000 (développement local)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tableau de bord -->
+    <section id="view-dashboard" class="page-view">
+      <div class="section-head">
+        <h2>Votre espace</h2>
+        <p>Suivez vos projets en cours et livrés.</p>
+      </div>
+      <div class="dashboard-grid">
+        <div class="dash-card">
+          <span class="dash-label">Projets totaux</span>
+          <span class="dash-number" id="projectCount">00</span>
+        </div>
+        <div class="dash-card">
+          <span class="dash-label">En cours</span>
+          <span class="dash-number" id="activeCount">00</span>
+        </div>
+      </div>
+      <div class="dash-table-wrap">
+        <input type="search" id="projectSearch" placeholder="Rechercher un projet…" class="search-input">
+        <table class="dash-table">
+          <thead><tr><th>Projet</th><th>Localisation</th><th>Surface</th><th>Statut</th></tr></thead>
+          <tbody id="projectRows"></tbody>
+        </table>
+      </div>
+
+      <!-- Bouton ajout projet (nécessite d’être connecté) -->
+      <div class="dash-actions">
+        <button class="btn btn-primary" id="addProjectButton">+ Ajouter un projet</button>
+      </div>
+
+      <!-- Outils administrateur (affichés après vérification du code serveur) -->
+      <div id="adminTools" class="admin-tools hidden">
+        <h3>Administration AmineVision</h3>
+        <div class="admin-panel">
+          <div class="admin-col">
+            <h4>Accès administrateur</h4>
+            <div class="form-group">
+              <label for="adminCode">Code d’accès (vérifié sur le serveur)</label>
+              <input type="text" id="adminCode" placeholder="Ex: AMINE2025">
+            </div>
+            <button class="btn btn-primary" id="verifyAdminCode">Vérifier le code</button>
+            <p class="admin-hint">Le code est vérifié côté serveur. Il peut être changé depuis l’outil ci-dessous.</p>
+            <div id="adminVerifyMsg" class="form-feedback hidden"></div>
+          </div>
+
+          <div class="admin-col">
+            <h4>Changer le code admin</h4>
+            <form id="adminCodeForm" novalidate class="admin-form hidden" data-admin-section="code">
+              <div class="form-group">
+                <label>Nouveau code (min 4 caractères) <span class="req">*</span></label>
+                <input type="text" name="code" required minlength="4">
+              </div>
+              <div id="adminCodeError" class="form-feedback error hidden"></div>
+              <button type="submit" class="btn btn-primary">Enregistrer le nouveau code</button>
+              <button type="button" id="cancelAdminCode" class="btn btn-outline hidden">Annuler</button>
+            </form>
+            <button type="button" id="editAdminCodeBtn" class="btn btn-outline">Modifier le code</button>
+          </div>
+
+          <div class="admin-col">
+            <h4>Maintenance IA (tous les 5 mois)</h4>
+            <p class="admin-hint">Vérifie liens, images, erreurs et effectue une sauvegarde. Génère un rapport.</p>
+            <button class="btn btn-primary" id="runGuardian">Lancer l’audit IA</button>
+            <button class="btn btn-outline" id="aiRestart">IA : corriger &amp; préparer redémarrage</button>
+            <div id="guardianResult" class="form-feedback hidden" style="margin-top:1rem;white-space:pre-wrap;font-size:0.9rem;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dialog : ajouter un projet -->
+    <dialog id="projectDialog" class="auth-dialog">
+      <div class="auth-card">
+        <button data-close="projectDialog" class="auth-close" aria-label="Fermer">×</button>
+        <h2>Ajouter un projet</h2>
+        <form id="projectForm" novalidate>
+          <div class="form-group">
+            <label for="pName">Nom <span class="req">*</span></label>
+            <input type="text" id="pName" name="name" required minlength="2">
+          </div>
+          <div class="form-group">
+            <label for="pLoc">Localisation <span class="req">*</span></label>
+            <input type="text" id="pLoc" name="location" required minlength="2">
+          </div>
+          <div class="form-group">
+            <label for="pType">Type <span class="req">*</span></label>
+            <input type="text" id="pType" name="type" value="Projet" required>
+          </div>
+          <div class="form-group">
+            <label for="pArea">Surface</label>
+            <input type="text" id="pArea" name="area" placeholder="Ex: 400 m²">
+          </div>
+          <div class="form-group">
+            <label for="pStatus">Statut</label>
+            <select id="pStatus" name="status">
+              <option>En cours</option>
+              <option>Livré</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="pDesc">Description</label>
+            <textarea id="pDesc" name="description" rows="3"></textarea>
+          </div>
+          <div id="projectError" class="form-feedback error hidden"></div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Ajouter le projet</button>
+            <button type="button" id="cancelProject" class="btn btn-outline">Annuler</button>
+          </div>
+        </form>
+      </div>
+    </dialog>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-wrap">
+      <div class="footer-brand">
+        <img src="assets/logo.svg" alt="Logo AmineVision" class="logo" width="32" height="32">
+        <span class="brand-name">Amine<span>Vision</span></span>
+      </div>
+      <nav class="footer-bottom">
+        <ul>
+          <li><a href="#accueil" data-route="accueil">Accueil</a></li>
+          <li><a href="#projets" data-route="projets">Projets</a></li>
+          <li><a href="#services" data-route="services">Services</a></li>
+          <li><a href="#vision" data-route="vision">Vision</a></li>
+          <li><a href="#carte" data-route="carte">Carte</a></li>
+          <li><a href="#contact" data-route="contact">Contact</a></li>
+        </ul>
+      </nav>
+      <p class="footer-copy">© <span id="year"></span> AmineVision — Agence d’architecture &amp; design d’intérieur. Tous droits réservés.</p>
+      <p class="footer-local">Développement en local — http://localhost:3000</p>
+    </div>
+  </footer>
+
+  <!-- Dialog : authentification -->
+  <dialog id="authDialog" class="auth-dialog">
+    <div class="auth-card">
+      <button data-close="authDialog" class="auth-close" aria-label="Fermer">×</button>
+      <h2 id="authTitle">Bienvenue.</h2>
+      <p id="authIntro">Connectez-vous à votre espace AmineVision.</p>
+      <form id="authForm" novalidate>
+        <div id="authNameField" class="form-group hidden">
+          <label for="authName">Nom complet <span class="req">*</span></label>
+          <input type="text" id="authName" name="name" required minlength="2">
+        </div>
+        <div class="form-group">
+          <label for="authEmail">E-mail <span class="req">*</span></label>
+          <input type="email" id="authEmail" name="email" required>
+          <span class="field-hint">Doit contenir un @</span>
+        </div>
+        <div class="form-group">
+          <label for="authPassword">Mot de passe <span class="req">*</span></label>
+          <input type="password" id="authPassword" name="password" required minlength="5">
+          <span class="field-hint">Au moins 5 caractères</span>
+        </div>
+        <div id="authConfirmField" class="form-group hidden">
+          <label for="authConfirm">Confirmer le mot de passe <span class="req">*</span></label>
+          <input type="password" id="authConfirm" name="confirmPassword" required minlength="5">
+        </div>
+        <span id="passwordHint" class="field-hint">Lors de l’inscription, confirmez votre mot de passe.</span>
+        <div id="authError" class="form-feedback error hidden"></div>
+        <button type="submit" class="btn btn-primary btn-full" id="authSubmit">Se connecter →</button>
+      </form>
+      <p class="auth-switch" id="authSwitch">Pas encore de compte ? <button type="button" data-auth-mode="signup">Créer un compte</button></p>
+    </div>
+  </dialog>
+
+  <!-- Dialog : changer mot de passe -->
+  <dialog id="passwordDialog" class="auth-dialog">
+    <div class="auth-card">
+      <button data-close="passwordDialog" class="auth-close" aria-label="Fermer">×</button>
+      <h2>Changer votre mot de passe</h2>
+      <form id="passwordForm" novalidate>
+        <div class="form-group">
+          <label for="pwCurrent">Mot de passe actuel <span class="req">*</span></label>
+          <input type="password" id="pwCurrent" name="currentPassword" required minlength="5">
+        </div>
+        <div class="form-group">
+          <label for="pwNew">Nouveau mot de passe <span class="req">*</span></label>
+          <input type="password" id="pwNew" name="newPassword" required minlength="5">
+        </div>
+        <div class="form-group">
+          <label for="pwConfirm">Confirmer <span class="req">*</span></label>
+          <input type="password" id="pwConfirm" name="confirmPassword" required minlength="5">
+        </div>
+        <div id="passwordError" class="form-feedback error hidden"></div>
+        <button type="submit" class="btn btn-primary btn-full">Modifier le mot de passe</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+/* ============================================================
+   ForceFit — Salle de sport
+   Design : énergique, noir/rouge, grande écriture, responsive
+   ============================================================ */
+:root {
+  --primary: #dc2626;
+  --primary-dark: #b91c1c;
+  --accent: #f87171;
+  --bg: #0f0f0f;
+  --surface: #1a1a1a;
+  --text: #f1f1f1;
+  --text-muted: #a3a3a3;
+  --border: #3f3f3f;
+  --shadow: 0 10px 30px rgba(0,0,0,0.4);
+  --radius: 12px;
+  --font-base: 18px;
+  --transition: 0.25s ease;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Segoe UI', Roboto, 'Noto Sans', sans-serif; font-size: var(--font-base); line-height: 1.6; color: var(--text); background: var(--bg); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--primary); text-decoration: underline; }
+img { max-width: 100%; display: block; }
+.skip-link { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.skip-link:focus { position: static; width: auto; height: auto; padding: 1rem; background: var(--primary); color: #fff; font-weight: bold; z-index: 10000; }
+
+.site-header { position: sticky; top: 0; background: rgba(15,15,15,0.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); z-index: 100; font-size: 17px; }
+.header-wrap { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.brand { display: flex; align-items: center; gap: 0.75rem; font-weight: 800; font-size: 1.5rem; color: var(--text); font-style: italic; }
+.logo { width: 44px; height: 44px; }
+.main-nav ul { display: flex; gap: 1.6rem; list-style: none; }
+.main-nav a { color: var(--text); font-weight: 600; padding: 0.6rem 0; position: relative; }
+.main-nav a:hover { color: var(--accent); text-decoration: none; }
+.main-nav a::after { content:''; position:absolute; bottom:0; left:0; width:0; height:2px; background:var(--accent); transition:width var(--transition); }
+.main-nav a:hover::after { width: 100%; }
+.header-actions { display: flex; align-items: center; gap: 0.75rem; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.7rem 1.2rem; border-radius: var(--radius); font-weight: 700; font-size: 17px; cursor: pointer; border: none; transition: transform var(--transition), box-shadow var(--transition), background var(--transition); }
+.btn:active { transform: scale(0.98); }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-dark); box-shadow: var(--shadow); }
+.btn-outline { background: transparent; color: var(--accent); border: 2px solid var(--accent); }
+.btn-outline:hover { background: var(--accent); color: #fff; }
+.btn-large { padding: 0.85rem 1.5rem; font-size: 18px; }
+.btn-full { width: 100%; }
+
+#menuToggle { display: none; background: none; border: none; font-size: 24px; color: var(--primary); cursor: pointer; }
+.menu-wrap { position: fixed; inset: 0; background: rgba(15,15,15,0.96); display: none; flex-direction: column; padding: 2rem; z-index: 999; }
+.menu-wrap.hidden { display: none; }
+.menu-wrap ul { list-style: none; margin-top: 1rem; }
+.menu-wrap li { margin: 0.9rem 0; }
+.menu-wrap a { color: #fff; font-size: 1.25rem; }
+.menu-wrap .btn { width: 100%; justify-content: flex-start; margin-top: 0.4rem; }
+
+.hero { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; padding: 5rem 1.5rem; max-width: 1200px; margin: 0 auto; }
+.hero-content h1 { font-size: 3rem; line-height: 1.1; color: var(--primary); margin-bottom: 1rem; }
+.lead { font-size: 1.25rem; color: var(--text-muted); margin-bottom: 1.75rem; max-width: 520px; }
+.hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+.hero-image img { width: 100%; border-radius: var(--radius); box-shadow: var(--shadow); object-fit: cover; }
+
+section.page-view { display: none; }
+section.page-view.active { display: block; }
+.section-head { text-align: center; max-width: 800px; margin: 0 auto 3rem; padding: 0 1.5rem; }
+.section-head h2 { font-size: 2.2rem; color: var(--primary); margin-bottom: 0.75rem; }
+.section-head p { font-size: 1.15rem; color: var(--text-muted); }
+
+.features { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; padding: 0 1.5rem; max-width: 1100px; margin: 0 auto 4rem; }
+.feature { background: var(--surface); border-radius: var(--radius); padding: 2rem; border: 1px solid var(--border); text-align: center; transition: transform var(--transition); }
+.feature:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.feature .icon { font-size: 2.5rem; margin-bottom: 0.75rem; display: block; }
+.feature h3 { font-size: 1.25rem; color: var(--primary); margin-bottom: 0.5rem; }
+.feature p { font-size: 1rem; color: var(--text-muted); }
+
+.classes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; padding: 0 1.5rem; max-width: 1100px; margin: 0 auto 4rem; }
+.class-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; transition: transform var(--transition); }
+.class-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.class-card img { width: 100%; height: 200px; object-fit: cover; }
+.class-info { padding: 1.25rem; }
+.class-info h3 { font-size: 1.2rem; color: var(--primary); margin-bottom: 0.25rem; }
+.class-info .coach { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.5rem; }
+.class-info .duration { font-size: 0.85rem; color: var(--text-muted); }
+.class-info .price { font-size: 1.1rem; font-weight: 800; color: var(--accent); display: block; margin-top: 0.5rem; }
+
+.schedule { background: var(--surface); border-radius: var(--radius); border: 1px solid var(--border); padding: 2rem; max-width: 800px; margin: 0 auto 3rem; }
+.schedule table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+.schedule th, .schedule td { padding: 0.75rem 1rem; text-align: left; border-bottom: 1px solid var(--border); }
+.schedule th { color: var(--text-muted); font-weight: 700; }
+.schedule tr:nth-child(even) { background: rgba(255,255,255,0.03); }
+
+.map-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; overflow-x: auto; }
+.map-img { width: 100%; max-width: 800px; height: auto; border-radius: 12px; margin: 0 auto 1rem; display: block; }
+
+.contact-wrap { display: grid; grid-template-columns: 1fr 420px; gap: 3rem; padding: 0 1.5rem; max-width: 1100px; margin: 0 auto; }
+.contact-form { background: var(--surface); padding: 2.5rem; border-radius: var(--radius); border: 1px solid var(--border); }
+.form-group { margin-bottom: 1.4rem; }
+.form-group label { display: block; font-size: 1.1rem; font-weight: 700; margin-bottom: 0.45rem; color: var(--primary); }
+.form-group input, .form-group textarea { width: 100%; padding: 0.8rem 1rem; border: 1px solid var(--border); border-radius: 10px; font-size: 1.1rem; font-family: inherit; background: #111; color: var(--text); }
+.form-group input:focus, .form-group textarea:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+.req { color: var(--primary); }
+.field-hint { font-size: 0.9rem; color: var(--text-muted); margin-top: 0.25rem; display: block; }
+.form-feedback { padding: 1rem; border-radius: 10px; font-size: 1rem; margin-bottom: 1rem; }
+.form-feedback.hidden { display: none; }
+.form-feedback.error { background: #3f3f3f; color: #f87171; border: 1px solid #f87171; }
+.contact-info { font-size: 1.05rem; color: var(--text-muted); }
+.contact-info strong { color: var(--primary); }
+
+.dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; padding: 0 1.5rem; }
+.dash-card { background: var(--surface); padding: 1.75rem; border-radius: var(--radius); border: 1px solid var(--border); text-align: center; }
+.dash-label { display: block; font-size: 1rem; color: var(--text-muted); margin-bottom: 0.5rem; }
+.dash-number { font-size: 2rem; font-weight: 800; color: var(--primary); }
+.dash-table-wrap { background: var(--surface); border-radius: var(--radius); border: 1px solid var(--border); overflow: auto; margin: 0 1.5rem 2rem; padding: 0 1.5rem 1rem; }
+.search-input { width: 100%; max-width: 400px; padding: 0.75rem 1rem; border: 1px solid var(--border); border-radius: 10px; font-size: 1rem; margin-bottom: 1rem; display: block; }
+.dash-table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+.dash-table th { text-align: left; padding: 1rem; color: var(--text-muted); font-weight: 700; border-bottom: 1px solid var(--border); }
+.dash-table td { padding: 1rem; border-bottom: 1px solid var(--border); color: var(--text); }
+.dash-actions { padding: 0 1.5rem; margin-bottom: 2rem; }
+.admin-tools { padding: 0 1.5rem; margin-bottom: 3rem; }
+.admin-tools h3 { font-size: 1.6rem; color: var(--primary); margin-bottom: 1rem; }
+.admin-panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.75rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+.admin-hint { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.75rem; }
+.admin-form label { display: block; font-weight: 700; margin-bottom: 0.4rem; color: var(--primary); font-size: 1rem; }
+.admin-form.hidden { display: none; }
+.admin-col h4 { font-size: 1.1rem; color: var(--primary); margin-bottom: 0.75rem; }
+#guardianResult { background: #1a1a1a; color: var(--text); padding: 1rem; border-radius: 10px; font-size: 0.95rem; border: 1px solid var(--border); white-space: pre-wrap; }
+
+.auth-dialog { backdrop-filter: blur(6px); padding: 2rem; }
+.auth-card { background: var(--surface); max-width: 420px; margin: 4vh auto; padding: 2rem 2rem 1.5rem; border-radius: var(--radius); border: 1px solid var(--border); position: relative; box-shadow: var(--shadow); }
+.auth-close { position: absolute; top: 1rem; right: 1rem; background: none; border: none; font-size: 28px; color: var(--text-muted); cursor: pointer; line-height: 1; }
+.auth-card h2 { font-size: 1.75rem; color: var(--primary); margin-bottom: 0.5rem; }
+.auth-switch { margin-top: 1.2rem; text-align: center; font-size: 1rem; color: var(--text-muted); }
+.auth-switch button { background: none; border: none; color: var(--accent); font-weight: 700; cursor: pointer; font-size: 1rem; }
+.auth-switch button:hover { text-decoration: underline; }
+.hidden { display: none; }
+
+.site-footer { background: var(--primary-dark); color: #fff; padding: 3rem 1.5rem 2rem; margin-top: 4rem; }
+.footer-wrap { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 2fr; gap: 2rem; align-items: start; }
+.footer-brand { display: flex; align-items: center; gap: 0.75rem; font-weight: 800; font-size: 1.4rem; color: #fff; font-style: italic; }
+.footer-brand .logo { width: 40px; height: 40px; border-radius: 50%; }
+.footer-brand span { color: var(--accent); }
+.footer-bottom ul { list-style: none; display: flex; flex-wrap: wrap; gap: 1.5rem; }
+.footer-bottom a { color: rgba(255,255,255,0.7); font-size: 1rem; }
+.footer-bottom a:hover { color: var(--accent); text-decoration: underline; }
+.footer-copy { margin-top: 2rem; font-size: 0.95rem; color: rgba(255,255,255,0.5); text-align: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.5rem; }
+
+.toast { position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%); background: var(--primary); color: #fff; padding: 1rem 1.5rem; border-radius: 10px; font-size: 1rem; box-shadow: var(--shadow); z-index: 2000; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+.toast.show { opacity: 1; }
+
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; padding: 3rem 1.5rem; }
+  .hero-content h1 { font-size: 2.2rem; }
+  .contact-wrap { grid-template-columns: 1fr; }
+  .main-nav { display: none; }
+  #menuToggle { display: block; }
+  .footer-wrap { grid-template-columns: 1fr; }
+}
+@media (max-width: 500px) { .hero-content h1 { font-size: 1.9rem; } }

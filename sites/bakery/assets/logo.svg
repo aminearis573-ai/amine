@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#f4a259;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#e76f51;stop-opacity:1"/>
+    </linearGradient>
+  </defs>
+  <rect x="10" y="10" width="180" height="180" rx="34" fill="url(#g)"/>
+  <!-- Baguette -->
+  <path d="M 50 70 Q 50 50 70 45 Q 90 45 90 70 Q 90 95 70 90 Q 50 95 50 70 Z" fill="#f4a259" stroke="#e76f51" stroke-width="4"/>
+  <line x1="60" y1="58" x2="60" y2="78" stroke="#e76f51" stroke-width="3" opacity="0.6"/>
+  <line x1="78" y1="58" x2="78" y2="78" stroke="#e76f51" stroke-width="3" opacity="0.6"/>
+  <!-- Épi de blé -->
+  <path d="M 130 60 Q 140 45 150 60 Q 140 75 150 90 Q 140 105 130 90 Q 140 75 130 60 Z" fill="#e76f51"/>
+  <text x="100" y="180" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#fff" text-anchor="middle">BD</text>
+</svg>

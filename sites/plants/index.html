@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GreenVista — Jardin &amp; plantes d'intérieur</title>
+  <meta name="description" content="GreenVista — Sélection de plantes d'intérieur, plantes de jardin et conseils d'entretien">
+  <meta name="keywords" content="plantes, intérieur, jardin, GreenVista, plante d'intérieur, botanique">
+  <meta name="author" content="GreenVista">
+  <meta name="robots" content="index, follow">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="canonical" href="http://localhost:3000/plants">
+  <link rel="icon" type="image/svg+xml" href="/sites/plants/assets/logo.svg">
+  <link rel="preload" as="image" href="/sites/plants/assets/logo.svg">
+  <link rel="stylesheet" href="/sites/plants/styles.css">
+  <meta property="og:title" content="GreenVista — Jardin &amp; plantes d'intérieur">
+  <meta property="og:description" content="Sélection de plantes d'intérieur et de jardin avec conseils d'entretien">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="http://localhost:3000/plants">
+  <meta property="og:image" content="/sites/plants/assets/logo.svg">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+
+  <a class="skip-link" href="#contenu">Aller au contenu principal</a>
+
+  <header class="site-header" id="header">
+    <div class="header-wrap">
+      <a href="#" class="brand" aria-label="GreenVista — accueil" onclick="router('accueil'); return false;">
+        <img src="/sites/plants/assets/logo.svg" alt="Logo GreenVista" class="logo" width="44" height="44">
+        <span class="brand-name">Green<span>Vista</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Navigation principale">
+        <ul>
+          <li><a href="#accueil" onclick="router('accueil'); return false;">Accueil</a></li>
+          <li><a href="#plantes" onclick="router('plantes'); return false;">Plantes</a></li>
+          <li><a href="#conseils" onclick="router('conseils'); return false;">Conseils</a></li>
+          <li><a href="#contact" onclick="router('contact'); return false;">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn-outline" id="authHeaderButton" onclick="openAuth('signin')">Se connecter</button>
+        <button class="btn" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false" onclick="toggleMenu()">☰</button>
+      </div>
+      <div class="menu-wrap hidden" id="menuWrap" role="menu">
+        <ul>
+          <li><a href="#accueil" onclick="router('accueil'); closeMenu(); return false;">Accueil</a></li>
+          <li><a href="#plantes" onclick="router('plantes'); closeMenu(); return false;">Plantes</a></li>
+          <li><a href="#conseils" onclick="router('conseils'); closeMenu(); return false;">Conseils</a></li>
+          <li><a href="#contact" onclick="router('contact'); closeMenu(); return false;">Contact</a></li>
+          <li role="separator" aria-orientation="horizontal"></li>
+          <li><a href="#dashboard" onclick="router('dashboard'); closeMenu(); return false;" id="menuDashboard">Tableau de bord</a></li>
+          <li><button data-auth-mode="signin" id="menuSignin" onclick="openAuth('signin'); closeMenu();">Se connecter</button></li>
+          <li><button data-auth-mode="signup" id="menuSignup" onclick="openAuth('signup'); closeMenu();">Créer un compte</button></li>
+          <li><button id="logoutButton" class="hidden" onclick="handleLogout()">Déconnexion</button></li>
+          <li><button id="changePasswordButton" class="hidden" onclick="openAuth('changepw')">Changer le mot de passe</button></li>
+          <li><span id="userPill" class="hidden"></span></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu">
+
+    <!-- Accueil -->
+    <section id="view-accueil" class="page-view active">
+      <div class="hero">
+        <div class="hero-content">
+          <h1>Vivre <span>vert</span></h1>
+          <p class="lead">Apportez une touche de nature chez vous avec nos plantes soigneusement sélectionnées. Du petit cactus aux grands monstera, nous avons tout ce dont vous avez besoin.</p>
+          <div class="hero-cta">
+            <a href="#plantes" onclick="router('plantes'); return false;" class="btn btn-primary btn-large">Découvrir nos plantes</a>
+            <a href="#contact" onclick="router('contact'); return false;" class="btn btn-outline btn-large">Nous contacter</a>
+          </div>
+        </div>
+        <div class="hero-image">
+          <img src="/assets/forma-01.jpg" alt="Plante Monstera délicieuse en pot" loading="eager">
+        </div>
+      </div>
+
+      <section class="stats" aria-label="Chiffres clés">
+        <div class="stat-row">
+          <div class="stat"><span class="stat-number">150+</span><span class="stat-label">Plantes disponibles</span></div>
+          <div class="stat"><span class="stat-number">10+</span><span class="stat-label">Catégories</span></div>
+          <div class="stat"><span class="stat-number">98%</span><span class="stat-label">Satisfaction</span></div>
+        </div>
+      </section>
+
+      <section class="intro" aria-label="Présentation">
+        <h2>Bienvenue chez GreenVista</h2>
+        <p>Nous sélectionnons chaque plante avec soin pour vous garantir qualité, santé et beauté. Que vous soyez débutant ou expert, vous trouverez votre bonheur.</p>
+      </section>
+    </section>
+
+    <!-- Plantes -->
+    <section id="view-plantes" class="page-view">
+      <div class="section-head">
+        <h2>Notre sélection de plantes</h2>
+        <p>Découvrez nos plantes par catégorie.</p>
+      </div>
+      <div id="plantGrid" class="plant-grid"></div>
+    </section>
+
+    <!-- Conseils -->
+    <section id="view-conseils" class="page-view">
+      <div class="section-head">
+        <h2>Conseils d'entretien</h2>
+        <p>Guide pour prendre soin de vos plantes.</p>
+      </div>
+      <div id="processList" class="process"></div>
+    </section>
+
+    <!-- Contact -->
+    <section id="view-contact" class="page-view">
+      <div class="section-head">
+        <h2>Contactez-nous</h2>
+        <p>Des questions sur une plante ?</p>
+      </div>
+      <div class="contact-wrap">
+        <form id="contactMessageForm" class="contact-form" novalidate>
+          <div class="form-group">
+            <label for="contactName">Nom complet <span class="req">*</span></label>
+            <input type="text" id="contactName" name="name" required minlength="2">
+          </div>
+          <div class="form-group">
+            <label for="contactEmail">E-mail <span class="req">*</span></label>
+            <input type="email" id="contactEmail" name="email" required>
+            <span class="field-hint">Doit contenir un @</span>
+          </div>
+          <div class="form-group">
+            <label for="contactMessage">Message <span class="req">*</span></label>
+            <textarea id="contactMessage" name="message" required minlength="5" rows="5"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-large">Envoyer le message</button>
+        </form>
+        <div id="contactFeedback" class="form-feedback hidden"></div>
+        <div class="contact-info">
+          <p><strong>GreenVista</strong> — Jardin &amp; plantes d'intérieur</p>
+          <p>E-mail : contact@greenvista.com</p>
+          <p>Téléphone : +33 1 23 45 67 89</p>
+          <p>Local : http://localhost:3000/plants</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tableau de bord -->
+    <section id="view-dashboard" class="page-view">
+      <div class="section-head">
+        <h2>Votre espace</h2>
+        <p>Votre compte et vos plantes.</p>
+      </div>
+      <div class="dashboard-grid">
+        <div class="dash-card">
+          <span class="dash-label">Commandes</span>
+          <span class="dash-number" id="orderCount">00</span>
+        </div>
+        <div class="dash-card">
+          <span class="dash-label">Points fidélité</span>
+          <span class="dash-number" id="loyaltyCount">00</span>
+        </div>
+      </div>
+      <div class="dash-table-wrap">
+        <input type="search" id="orderSearch" placeholder="Rechercher une plante…" class="search-input">
+        <table class="dash-table">
+          <thead><tr><th>Plante</th><th>Date</th><th>Prix</th><th>Statut</th></tr></thead>
+          <tbody id="orderRows"></tbody>
+        </table>
+      </div>
+
+      <div id="adminTools" class="admin-tools hidden">
+        <h3>Administration GreenVista</h3>
+        <div class="admin-panel">
+          <div class="admin-col">
+            <h4>Accès administrateur</h4>
+            <div class="form-group">
+              <label for="adminCode">Code d'accés (vérifié sur le serveur)</label>
+              <input type="text" id="adminCode" placeholder="Ex: AMINE2025">
+            </div>
+            <button class="btn btn-primary" id="verifyAdminCode">Vérifier le code</button>
+            <p class="admin-hint">Le code est vérifié côté serveur.</p>
+            <div id="adminVerifyMsg" class="form-feedback hidden"></div>
+          </div>
+          <div class="admin-col">
+            <h4>Changer le code admin</h4>
+            <form id="adminCodeForm" novalidate class="admin-form hidden" data-admin-section="code">
+              <div class="form-group">
+                <label>Nouveau code (min 4 caractères) <span class="req">*</span></label>
+                <input type="text" name="code" required minlength="4">
+              </div>
+              <div id="adminCodeError" class="form-feedback error hidden"></div>
+              <button type="submit" class="btn btn-primary">Enregistrer le nouveau code</button>
+              <button type="button" id="cancelAdminCode" class="btn btn-outline hidden">Annuler</button>
+            </form>
+            <button type="button" id="editAdminCodeBtn" class="btn btn-outline">Modifier le code</button>
+          </div>
+          <div class="admin-col">
+            <h4>Maintenance IA (tous les 5 mois)</h4>
+            <p class="admin-hint">Vérifie liens, images, erreurs et sauvegarde. Génère un rapport.</p>
+            <button class="btn btn-primary" id="runGuardian">Lancer l'audit IA</button>
+            <button class="btn btn-outline" id="aiRestart">IA : corriger &amp; préparer redémarrage</button>
+            <div id="guardianResult" class="form-feedback hidden" style="margin-top:1rem;white-space:pre-wrap;font-size:0.9rem;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-wrap">
+      <div class="footer-brand">
+        <img src="/sites/plants/assets/logo.svg" alt="Logo GreenVista" class="logo" width="40" height="40">
+        <span class="brand-name">Green<span>Vista</span></span>
+      </div>
+      <nav class="footer-bottom">
+        <ul>
+          <li><a href="#accueil" onclick="router('accueil'); return false;">Accueil</a></li>
+          <li><a href="#plantes" onclick="router('plantes'); return false;">Plantes</a></li>
+          <li><a href="#conseils" onclick="router('conseils'); return false;">Conseils</a></li>
+          <li><a href="#contact" onclick="router('contact'); return false;">Contact</a></li>
+        </ul>
+      </nav>
+      <p class="footer-copy">© <span id="year"></span> GreenVista — Tous droits réservés.</p>
+      <p class="footer-local">Développement en local — http://localhost:3000/plants</p>
+    </div>
+  </footer>
+
+  <!-- Dialog : authentification -->
+  <dialog id="authDialog" class="auth-dialog">
+    <div class="auth-card">
+      <button data-close="authDialog" class="auth-close" aria-label="Fermer">×</button>
+      <h2 id="authTitle">Bienvenue.</h2>
+      <p id="authIntro">Connectez-vous à GreenVista.</p>
+      <form id="authForm" novalidate>
+        <div id="authNameField" class="form-group hidden">
+          <label for="authName">Nom complet <span class="req">*</span></label>
+          <input type="text" id="authName" name="name" required minlength="2">
+        </div>
+        <div class="form-group">
+          <label for="authEmail">E-mail <span class="req">*</span></label>
+          <input type="email" id="authEmail" name="email" required>
+          <span class="field-hint">Doit contenir un @</span>
+        </div>
+        <div class="form-group">
+          <label for="authPassword">Mot de passe <span class="req">*</span></label>
+          <input type="password" id="authPassword" name="password" required minlength="5">
+          <span class="field-hint">Au moins 5 caractères</span>
+        </div>
+        <div id="authConfirmField" class="form-group hidden">
+          <label for="authConfirm">Confirmer le mot de passe <span class="req">*</span></label>
+          <input type="password" id="authConfirm" name="confirmPassword" required minlength="5">
+        </div>
+        <span id="passwordHint" class="field-hint">Lors de l'inscription, confirmez votre mot de passe.</span>
+        <div id="authError" class="form-feedback error hidden"></div>
+        <button type="submit" class="btn btn-primary btn-full" id="authSubmit">Se connecter →</button>
+      </form>
+      <p class="auth-switch" id="authSwitch">Pas encore de compte ? <button type="button" data-auth-mode="signup" onclick="openAuth('signup')">Créer un compte</button></p>
+    </div>
+  </dialog>
+
+  <!-- Dialog : changer mot de passe -->
+  <dialog id="passwordDialog" class="auth-dialog">
+    <div class="auth-card">
+      <button data-close="passwordDialog" class="auth-close" aria-label="Fermer">×</button>
+      <h2>Changer votre mot de passe</h2>
+      <form id="passwordForm" novalidate>
+        <div class="form-group">
+          <label for="pwCurrent">Mot de passe actuel <span class="req">*</span></label>
+          <input type="password" id="pwCurrent" name="currentPassword" required minlength="5">
+        </div>
+        <div class="form-group">
+          <label for="pwNew">Nouveau mot de passe <span class="req">*</span></label>
+          <input type="password" id="pwNew" name="newPassword" required minlength="5">
+        </div>
+        <div class="form-group">
+          <label for="pwConfirm">Confirmer <span class="req">*</span></label>
+          <input type="password" id="pwConfirm" name="confirmPassword" required minlength="5">
+        </div>
+        <div id="passwordError" class="form-feedback error hidden"></div>
+        <button type="submit" class="btn btn-primary btn-full">Modifier le mot de passe</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/sites/plants/app.js"></script>
+</body>
+</html>

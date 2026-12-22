@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" aria-label="Logo AmineVision">
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f6b6b"/>
+      <stop offset="100%" stop-color="#14b8a6"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+  <!-- Marque : un œil stylisé qui forme aussi un toit / un A -->
+  <path d="M 60 140 Q 60 90 100 70 Q 140 90 140 140 Q 140 170 100 160 Q 60 170 60 140 Z" fill="url(#grad)" filter="url(#shadow)"/>
+  <circle cx="100" cy="105" r="14" fill="#ffffff"/>
+  <circle cx="100" cy="105" r="6" fill="#0f6b6b"/>
+  <!-- Trait d'horizon / trait de construction -->
+  <path d="M 55 145 L 145 145" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+</svg>

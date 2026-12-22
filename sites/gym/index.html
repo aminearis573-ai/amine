@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ForceFit — Salle de sport</title>
+  <meta name="description" content="ForceFit — Salle de sport moderne avec cours collectifs, coachs personnels et programme d'entraînement">
+  <meta name="keywords" content="salle de sport, fitness, ForceFit, entraînement, cours collectif, coach personnel">
+  <meta name="author" content="ForceFit">
+  <meta name="robots" content="index, follow">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="canonical" href="http://localhost:3000/gym">
+  <link rel="icon" type="image/svg+xml" href="/sites/gym/assets/logo.svg">
+  <link rel="preload" as="image" href="/sites/gym/assets/logo.svg">
+  <link rel="stylesheet" href="/sites/gym/styles.css">
+  <meta property="og:title" content="ForceFit — Salle de sport">
+  <meta property="og:description" content="Salle de sport moderne avec cours collectifs et coachs personnels">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="http://localhost:3000/gym">
+  <meta property="og:image" content="/sites/gym/assets/logo.svg">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+
+  <a class="skip-link" href="#contenu">Aller au contenu principal</a>
+
+  <header class="site-header" id="header">
+    <div class="header-wrap">
+      <a href="#" class="brand" aria-label="ForceFit — accueil" onclick="router('accueil'); return false;">
+        <img src="/sites/gym/assets/logo.svg" alt="Logo ForceFit" class="logo" width="44" height="44">
+        <span class="brand-name">Force<span>Fit</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Navigation principale">
+        <ul>
+          <li><a href="#accueil" onclick="router('accueil'); return false;">Accueil</a></li>
+          <li><a href="#cours" onclick="router('cours'); return false;">Cours</a></li>
+          <li><a href="#coach" onclick="router('coach'); return false;">Coach</a></li>
+          <li><a href="#programme" onclick="router('programme'); return false;">Programme</a></li>
+          <li><a href="#contact" onclick="router('contact'); return false;">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn-outline" id="authHeaderButton" onclick="openAuth('signin')">Se connecter</button>
+        <button class="btn" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false" onclick="toggleMenu()">☰</button>
+      </div>
+      <div class="menu-wrap hidden" id="menuWrap" role="menu">
+        <ul>
+          <li><a href="#accueil" onclick="router('accueil'); closeMenu(); return false;">Accueil</a></li>
+          <li><a href="#cours" onclick="router('cours'); closeMenu(); return false;">Cours</a></li>
+          <li><a href="#coach" onclick="router('coach'); closeMenu(); return false;">Coach</a></li>
+          <li><a href="#programme" onclick="router('programme'); closeMenu(); return false;">Programme</a></li>
+          <li><a href="#contact" onclick="router('contact'); closeMenu(); return false;">Contact</a></li>
+          <li role="separator" aria-orientation="horizontal"></li>
+          <li><a href="#dashboard" onclick="router('dashboard'); closeMenu(); return false;" id="menuDashboard">Tableau de bord</a></li>
+          <li><button data-auth-mode="signin" id="menuSignin" onclick="openAuth('signin'); closeMenu();">Se connecter</button></li>
+          <li><button data-auth-mode="signup" id="menuSignup" onclick="openAuth('signup'); closeMenu();">Créer un compte</button></li>
+          <li><button id="logoutButton" class="hidden" onclick="handleLogout()">Déconnexion</button></li>
+          <li><button id="changePasswordButton" class="hidden" onclick="openAuth('changepw')">Changer le mot de passe</button></li>
+          <li><span id="userPill" class="hidden"></span></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu">
+
+    <!-- Accueil -->
+    <section id="view-accueil" class="page-view active">
+      <div class="hero">
+        <div class="hero-content">
+          <h1>Atteignez vos <span>objectifs</span></h1>
+          <p class="lead">ForceFit vous accompagne avec des programmes d'entraînement adaptés à votre niveau. Rejoignez une communauté passionnée de fitness.</p>
+          <div class="hero-cta">
+            <a href="#cours" onclick="router('cours'); return false;" class="btn btn-primary btn-large">Voir les cours</a>
+            <a href="#contact" onclick="router('contact'); return false;" class="btn btn-outline btn-large">Nous contacter</a>
+          </div>
+        </div>
+        <div class="hero-image">
+          <img src="/assets/forma-02.jpg" alt="Personne faisant un squat avec haltères" loading="eager">
+        </div>
+      </div>
+
+      <section class="features" aria-label="Caractéristiques">
+        <div class="feature"><div class="icon">💪</div><h3>Coachs certifiés</h3><p>Des professionnels diplômés pour vous guider.</p></div>
+        <div class="feature"><div class="icon">🏋️</div><h3>Matériel complet</h3><p>Haltères, machines cardio, zone fonctionnelle.</p></div>
+        <div class="feature"><div class="icon">📅</div><h3>Cours en groupe</h3><p>Yoga, HIIT, cycling et renforcement.</p></div>
+      </section>
+    </section>
+
+    <!-- Cours -->
+    <section id="view-cours" class="page-view">
+      <div class="section-head">
+        <h2>Nos cours collectifs</h2>
+        <p>Trouvez le cours qui vous correspond.</p>
+      </div>
+      <div id="classesGrid" class="classes-grid"></div>
+    </section>
+
+    <!-- Coach -->
+    <section id="view-coach" class="page-view">
+      <div class="section-head">
+        <h2>Nos coachs</h2>
+        <p>Des experts pour vous guider vers vos objectifs.</p>
+      </div>
+      <div class="coach-grid">
+        <div class="class-card">
+          <img src="/assets/forma-05.jpg" alt="Coach Sarah — Entraînement fonctionnel" loading="lazy">
+          <div class="class-info">
+            <h3>Sarah M.</h3>
+            <div class="coach">Entraînement fonctionnel</div>
+            <div class="duration">60 min</div>
+            <div class="price">65€ / séance</div>
+          </div>
+        </div>
+        <div class="class-card">
+          <img src="/assets/forma-06.jpg" alt="Coach Malik — Cardio et HIIT" loading="lazy">
+          <div class="class-info">
+            <h3>Malik R.</h3>
+            <div class="coach">Cardio et HIIT</div>
+            <div class="duration">45 min</div>
+            <div class="price">55€ / séance</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Programme -->
+    <section id="view-programme" class="page-view">
+      <div class="section-head">
+        <h2>Votre programme d'entraînement</h2>
+        <p>Planifiez vos séances sur mesure.</p>
+      </div>
+      <div class="schedule">
+        <table>
+          <thead>
+            <tr><th>Jour</th><th>Cours</th><th>Heure</th><th>Coach</th><th>Niveau</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Lundi</td><td>HIIT Intensif</td><td>18h00</td><td>Sarah M.</td><td>Intermédiaire</td></tr>
+            <tr><td>Mardi</td><td>Renforcement</td><td>19h30</td><td>Tom J.</td><td>Tous niveaux</td></tr>
+            <tr><td>Mercredi</td><td>Yoga Dynamique</td><td>17h30</td><td>Emma C.</td><td>Tous niveaux</td></tr>
+            <tr><td>Jeudi</td><td>CrossFit</td><td>18h30</td><td>Max D.</td><td>Avancé</td></tr>
+            <tr><td>Vendredi</td><td>Cardio Dance</td><td>19h00</td><td>Lena S.</td><td>Tous niveaux</td></tr>
+            <tr><td>Samedi</td><td>Renforcement Musculaire</td><td>10h00</td><td>Mike B.</td><td>Intermédiaire</td></tr>
+            <tr><td>Dimanche</td><td>Repos actif</td><td>—</td><td>—</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="view-contact" class="page-view">
+      <div class="section-head">
+        <h2>Contactez-nous</h2>
+        <p>Rejoignez ForceFit dès aujourd'hui.</p>
+      </div>
+      <div class="contact-wrap">
+        <form id="contactMessageForm" class="contact-form" novalidate>
+          <div class="form-group">
+            <label for="contactName">Nom complet <span class="req">*</span></label>
+            <input type="text" id="contactName" name="name" required minlength="2">
+          </div>
+          <div class="form-group">
+            <label for="contactEmail">E-mail <span class="req">*</span></label>
+            <input type="email" id="contactEmail" name="email" required>
+            <span class="field-hint">Doit contenir un @</span>
+          </div>
+          <div class="form-group">
+            <label for="contactMessage">Message <span class="req">*</span></label>
+            <textarea id="contactMessage" name="message" required minlength="5" rows="5"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-large">Envoyer le message</button>
+        </form>
+        <div id="contactFeedback" class="form-feedback hidden"></div>
+        <div class="contact-info">
+          <p><strong>ForceFit</strong> — Salle de sport moderne</p>
+          <p>E-mail : contact@forcefit.com</p>
+          <p>Téléphone : +33 1 23 45 67 89</p>
+          <p>Local : http://localhost:3000/gym</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tableau de bord -->
+    <section id="view-dashboard" class="page-view">
+      <div class="section-head">
+        <h2>Votre espace</h2>
+        <p>Votre compte et vos entraînements.</p>
+      </div>
+      <div class="dashboard-grid">
+        <div class="dash-card">
+          <span class="dash-label">Séances</span>
+          <span class="dash-number" id="orderCount">00</span>
+        </div>
+        <div class="dash-card">
+          <span class="dash-label">Progression</span>
+          <span class="dash-number" id="loyaltyCount">00</span>
+        </div>
+      </div>
+      <div class="dash-table-wrap">
+        <input type="search" id="orderSearch" placeholder="Rechercher un entraînement…" class="search-input">
+        <table class="dash-table">
+          <thead><tr><th>Séance</th><th>Date</th><th>Durée</th><th>Calories</th><th>Statut</th></tr></thead>
+          <tbody id="orderRows"></tbody>
+        </table>
+      </div>
+
+      <div id="adminTools" class="admin-tools hidden">
+        <h3>Administration ForceFit</h3>
+        <div class="admin-panel">
+          <div class="admin-col">
+            <h4>Accès administrateur</h4>
+            <div class="form-group">
+              <label for="adminCode">Code d'accés (vérifié sur le serveur)</label>
+              <input type="text" id="adminCode" placeholder="Ex: AMINE2025">
+            </div>
+            <button class="btn btn-primary" id="verifyAdminCode">Vérifier le code</button>
+            <p class="admin-hint">Le code est vérifié côté serveur.</p>
+            <div id="adminVerifyMsg" class="form-feedback hidden"></div>
+          </div>
+          <div class="admin-col">
+            <h4>Changer le code admin</h4>
+            <form id="adminCodeForm" novalidate class="admin-form hidden" data-admin-section="code">
+              <div class="form-group">
+                <label>Nouveau code (min 4 caractères) <span class="req">*</span></label>
+                <input type="text" name="code" required minlength="4">
+              </div>
+              <div id="adminCodeError" class="form-feedback error hidden"></div>
+              <button type="submit" class="btn btn-primary">Enregistrer le nouveau code</button>
+              <button type="button" id="cancelAdminCode" class="btn btn-outline hidden">Annuler</button>
+            </form>
+            <button type="button" id="editAdminCodeBtn" class="btn btn-outline">Modifier le code</button>
+          </div>
+          <div class="admin-col">
+            <h4>Maintenance IA (tous les 5 mois)</h4>
+            <p class="admin-hint">Vérifie liens, images, erreurs et sauvegarde. Génère un rapport.</p>
+            <button class="btn btn-primary" id="runGuardian">Lancer l'audit IA</button>
+            <button class="btn btn-outline" id="aiRestart">IA : corriger &amp; préparer redémarrage</button>
+            <div id="guardianResult" class="form-feedback hidden" style="margin-top:1rem;white-space:pre-wrap;font-size:0.9rem;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-wrap">
+      <div class="footer-brand">
+        <img src="/sites/gym/assets/logo.svg" alt="Logo ForceFit" class="logo" width="40" height="40">
+        <span class="brand-name">Force<span>Fit</span></span>
+      </div>
+      <nav class="footer-bottom">
+        <ul>
+          <li><a href="#accueil" onclick="router('accueil'); return false;">Accueil</a></li>
+          <li><a href="#cours" onclick="router('cours'); return false;">Cours</a></li>
+          <li><a href="#coach" onclick="router('coach'); return false;">Coach</a></li>
+          <li><a href="#programme" onclick="router('programme'); return false;">Programme</a></li>
+          <li><a href="#contact" onclick="router('contact'); return false;">Contact</a></li>
+        </ul>
+      </nav>
+      <p class="footer-copy">© <span id="year"></span> ForceFit — Tous droits réservés.</p>
+      <p class="footer-local">Développement en local — http://localhost:3000/gym</p>
+    </div>
+  </footer>
+
+  <!-- Dialog : authentification -->
+  <dialog id="authDialog" class="auth-dialog">
+    <div class="auth-card">
+      <button data-close="authDialog" class="auth-close" aria-label="Fermer">×</button>
+      <h2 id="authTitle">Bienvenue.</h2>
+      <p id="authIntro">Connectez-vous à ForceFit.</p>
+      <form id="authForm" novalidate>
+        <div id="authNameField" class="form-group hidden">
+          <label for="authName">Nom complet <span class="req">*</span></label>
+          <input type="text" id="authName" name="name" required minlength="2">
+        </div>
+        <div class="form-group">
+          <label for="authEmail">E-mail <span class="req">*</span></label>
+          <input type="email" id="authEmail" name="email" required>
+          <span class="field-hint">Doit contenir un @</span>
+        </div>
+        <div class="form-group">
+          <label for="authPassword">Mot de passe <span class="req">*</span></label>
+          <input type="password" id="authPassword" name="password" required minlength="5">
+          <span class="field-hint">Au moins 5 caractères</span>
+        </div>
+        <div id="authConfirmField" class="form-group hidden">
+          <label for="authConfirm">Confirmer le mot de passe <span class="req">*</span></label>
+          <input type="password" id="authConfirm" name="confirmPassword" required minlength="5">
+        </div>
+        <span id="passwordHint" class="field-hint">Lors de l'inscription, confirmez votre mot de passe.</span>
+        <div id="authError" class="form-feedback error hidden"></div>
+        <button type="submit" class="btn btn-primary btn-full" id="authSubmit">Se connecter →</button>
+      </form>
+      <p class="auth-switch" id="authSwitch">Pas encore de compte ? <button type="button" data-auth-mode="signup" onclick="openAuth('signup')">Créer un compte</button></p>
+    </div>
+  </dialog>
+
+  <!-- Dialog : changer mot de passe -->
+  <dialog id="passwordDialog" class="auth-dialog">
+    <div class="auth-card">
+      <button data-close="passwordDialog" class="auth-close" aria-label="Fermer">×</button>
+      <h2>Changer votre mot de passe</h2>
+      <form id="passwordForm" novalidate>
+        <div class="form-group">
+          <label for="pwCurrent">Mot de passe actuel <span class="req">*</span></label>
+          <input type="password" id="pwCurrent" name="currentPassword" required minlength="5">
+        </div>
+        <div class="form-group">
+          <label for="pwNew">Nouveau mot de passe <span class="req">*</span></label>
+          <input type="password" id="pwNew" name="newPassword" required minlength="5">
+        </div>
+        <div class="form-group">
+          <label for="pwConfirm">Confirmer <span class="req">*</span></label>
+          <input type="password" id="pwConfirm" name="confirmPassword" required minlength="5">
+        </div>
+        <div id="passwordError" class="form-feedback error hidden"></div>
+        <button type="submit" class="btn btn-primary btn-full">Modifier le mot de passe</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/sites/gym/app.js"></script>
+</body>
+</html>

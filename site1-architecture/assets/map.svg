@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 340" aria-label="Carte des projets AmineVision" role="img">
+  <title>Carte des projets AmineVision</title>
+  <desc>Carte stylisée du Maroc et d'Algérie avec les localisations des projets d'architecture.</desc>
+  <defs>
+    <style>
+      .land { fill:#e7eadc; stroke:#c9d4b8; stroke-width:1.5; }
+      .sea { fill:#d7eaf5; }
+      .marker { fill:#0f6b6b; stroke:#ffffff; stroke-width:2; cursor:pointer; transition:r 0.2s; }
+      .marker:hover { r:7; fill:#14b8a6; }
+      .city { fill:#0f4c5c; font-family:sans-serif; font-size:11px; font-weight:700; text-anchor:middle; dominant-baseline:middle; pointer-events:none; }
+      .label { fill:#333; font-family:sans-serif; font-size:12px; font-weight:600; text-anchor:middle; pointer-events:none; }
+      .line { stroke:#0f6b6b; stroke-width:2; stroke-dasharray:4 4; fill:none; }
+    </style>
+  </defs>
+  <rect width="560" height="340" fill="#d7eaf5"/>
+  <!-- Mer -->
+  <path class="sea" d="M0 0 H560 V340 H0 Z"/>
+  <!-- Côtes / terres stylisées (Maroc + Algérie nord) -->
+  <path class="land" d="M 20 280 L 120 270 L 150 250 L 190 260 L 220 240 L 260 250 L 300 230 L 340 240 L 380 250 L 420 230 L 460 240 L 500 220 L 540 230 L 540 340 L 0 340 Z"/>
+  <path class="land" d="M 180 130 L 250 120 L 300 140 L 340 130 L 380 150 L 420 140 L 460 160 L 500 150 L 540 160 L 540 220 L 500 220 L 460 240 L 420 230 L 380 250 L 340 240 L 300 230 L 260 250 L 220 240 L 190 260 L 150 250 L 140 210 L 150 170 L 170 140 Z"/>
+  <!-- Frontière -->
+  <path class="line" d="M 140 210 Q 150 170 170 140"/>
+  <!-- Marqueurs projets -->
+  <circle class="marker" cx="85" cy="285" r="5" data-loc="Tanger"/>
+  <circle class="marker" cx="250" cy="135" r="5" data-loc="Alger"/>
+  <circle class="marker" cx="200" cy="260" r="5" data-loc="Tipaza"/>
+  <circle class="marker" cx="300" cy="200" r="5" data-loc="Béjaïa"/>
+  <circle class="marker" cx="340" cy="255" r="5" data-loc="Annaba"/>
+  <circle class="marker" cx="160" cy="290" r="5" data-loc="Blida"/>
+  <circle class="marker" cx="420" cy="225" r="5" data-loc="Oran"/>
+  <circle class="marker" cx="260" cy="170" r="5" data-loc="Alger Centre"/>
+  <circle class="marker" cx="360" cy="230" r="5" data-loc="Tlemcen"/>
+  <circle class="marker" cx="400" cy="205" r="5" data-loc="Constantine"/>
+  <!-- Villes -->
+  <text class="city" x="85" cy="298">Tanger</text>
+  <text class="city" x="250" cy="148">Alger</text>
+  <text class="city" x="200" cy="273">Tipaza</text>
+  <text class="city" x="300" cy="213">Béjaïa</text>
+  <text class="city" x="340" cy="268">Annaba</text>
+  <text class="city" x="160" cy="303">Blida</text>
+  <text class="city" x="420" cy="238">Oran</text>
+  <text class="city" x="260" cy="183">Alger Centre</text>
+  <text class="city" x="360" cy="243">Tlemcen</text>
+  <text class="city" x="400" cy="218">Constantine</text>
+  <!-- Légende -->
+  <text class="label" x="20" cy="320">● Projets AmineVision</text>
+  <text class="label" x="180" cy="320" fill="#666" font-size="11px">Carte stylisée — localisations indicatives</text>
+</svg>
