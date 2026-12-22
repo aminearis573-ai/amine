@@ -34,7 +34,7 @@ ensureDir(BACKUP_DIR);
 ensureDir(LOGS_DIR);
 
 let users = readJson(USERS_FILE, []);
-let admin = readJson(ADMIN_FILE, { accessCode: 'AMINE2025' }); // code modifiable par l'admin
+let admin = readJson(ADMIN_FILE, { accessCode: process.env.ADMIN_CODE || '' }); // code modifiable par l'admin (via env var ADMIN_CODE ou admin.json)
 let audits = readJson(AUDITS_FILE, []);
 let config = readJson(CONFIG_FILE, { lastAudit: null });
 let projects = readJson(PROJECTS_FILE, [
